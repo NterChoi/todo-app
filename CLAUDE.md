@@ -56,7 +56,8 @@ todo/
 
 - 저장소: GitHub `NterChoi/todo-app` (Public). `main`은 브랜치 보호 → 직접 push 불가, PR로만 merge
 - 작업마다 `main`에서 브랜치 생성: `feat/projects-crud`, `fix/...`, `docs/...`, `chore/...`, `test/...`, `refactor/...`
-- 커밋 메시지: Conventional Commits, 설명은 한국어 가능 (`feat: projects CRUD API 추가`). 한 커밋 = 한 가지 목적
+- 커밋 메시지: Conventional Commits, **영어**·명령형 현재 시제 (`feat: add projects CRUD API`). 한 커밋 = 한 가지 목적 (한국·일본 양쪽 지원용)
+- PR 제목도 커밋 형식과 같은 영어로 작성
 - PR 하나 = 기능 하나. merge 후 브랜치 삭제
 - `.env`는 커밋하지 않는다 (`.env.example`만 커밋)
 

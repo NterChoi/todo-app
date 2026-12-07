@@ -40,7 +40,7 @@
 | 개발 방식 | 핵심 코드는 직접 작성, 설정·보일러플레이트는 Claude | 학습 + 면접에서 모든 코드를 설명할 수 있도록 |
 | 저장소 | GitHub `todo-app` (Public, 모노레포: `backend/` + 이후 `frontend/`) | 포트폴리오로 커밋·PR 이력을 공개 |
 | 브랜치 전략 | GitHub Flow (`main` + 작업 브랜치 → PR → merge), `main` 직접 push 금지(브랜치 보호) | 1인 개발·수시 배포 웹 서비스라 Git Flow(develop/release/hotfix)는 과함. PR 단위로 작업 이력이 남음 |
-| 커밋 메시지 | Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`) | 이력만 보고 변경 종류를 알 수 있게 |
+| 커밋 메시지 | Conventional Commits, 영어 (`feat: add ...`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`) | 이력만 보고 변경 종류를 알 수 있게. 한국·일본 기업 모두 읽을 수 있도록 영어 사용 |
 
 ### 기기별 설치 방법 (PWA)
 - **Mac**: Safari → `파일 → Dock에 추가`
