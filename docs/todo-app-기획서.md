@@ -13,6 +13,7 @@
   1. 직접 쓸 할 일 관리 도구가 필요함
   2. 백엔드 개발자 취업용 포트폴리오 (한국·일본 취업 모두 활용)
   3. 나중에 AI 에이전트(Claude Code 등)가 할 일을 추가·조회하는 흐름과 연결
+- **당면 목표**: 포토위젯 Product Engineer 인턴(채용연계형) 지원, **마감 2026-12-20**. 요건이 "직접 만들어 배포한 프로젝트 + AI 코딩 도구 활용 경험"이라 **백엔드 배포까지 완료**가 우선. 날짜별 일정은 `docs/schedule.md`
 
 ## 2. 개발자 배경 (기술 선택 근거)
 
@@ -40,7 +41,7 @@
 | 개발 방식 | 핵심 코드는 직접 작성, 설정·보일러플레이트는 Claude | 학습 + 면접에서 모든 코드를 설명할 수 있도록 |
 | 저장소 | GitHub `todo-app` (Public, 모노레포: `backend/` + 이후 `frontend/`) | 포트폴리오로 커밋·PR 이력을 공개 |
 | 브랜치 전략 | GitHub Flow (`main` + 작업 브랜치 → PR → merge), `main` 직접 push 금지(브랜치 보호) | 1인 개발·수시 배포 웹 서비스라 Git Flow(develop/release/hotfix)는 과함. PR 단위로 작업 이력이 남음 |
-| 커밋 메시지 | Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`) | 이력만 보고 변경 종류를 알 수 있게 |
+| 커밋 메시지 | Conventional Commits, 영어 (`feat: add ...`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`) | 이력만 보고 변경 종류를 알 수 있게. 한국·일본 기업 모두 읽을 수 있도록 영어 사용 |
 
 ### 기기별 설치 방법 (PWA)
 - **Mac**: Safari → `파일 → Dock에 추가`
@@ -62,9 +63,11 @@
 ```
 
 ### 배포 계획 (안)
-- 프론트: Vercel 등 정적 호스팅
-- 백엔드: AWS EC2
-- DB: 관리형 PostgreSQL (Supabase, Neon 등) 또는 EC2/RDS
+- 백엔드: **Render 또는 Railway** (12/15에 결정). 지원 마감까지 시간이 짧아 서버 설정이 필요한 AWS EC2 대신 Git 연동 배포가 되는 PaaS를 우선
+- DB: 배포 플랫폼의 **관리형 PostgreSQL**
+- 운영 DB 스키마는 마이그레이션으로 적용, 비밀 값은 플랫폼 환경 변수에만 저장
+- 프론트: 보류 (이후 Vercel 등 정적 호스팅)
+- AWS(EC2/RDS) 이전은 지원 이후 학습 과제로 검토
 
 ## 5. MVP 기능 (1차 버전)
 
@@ -126,23 +129,30 @@ todos
 
 ## 8. 진행 순서
 
-1. **백엔드 뼈대**: NestJS 프로젝트 생성(todos·projects·auth 모듈), PostgreSQL 연결, todos/projects CRUD API, 로컬 테스트
-2. **프론트 화면**: Vite + React + TS로 목록·추가·완료 화면, API 연결
-3. **인증**: 회원가입/로그인, JWT로 API 보호
-4. **배포**: 서버·DB·프론트 배포, Mac과 폰에서 PWA로 설치
-5. **확장(선택)**: 푸시 알림, 오프라인 캐싱, AI 에이전트 연동
+> 2026-12-08 변경: 지원 마감(12/20) 때문에 **인증·배포를 먼저, 프론트는 보류**. 날짜별 일정은 `docs/schedule.md`.
+
+1. **백엔드 기능**: projects·todos CRUD + 필터, 서비스 단위 테스트 (~12/14)
+2. **인증 (간단 버전)**: 회원가입/로그인, JWT Guard로 `DevUserGuard` 교체, Swagger Bearer 반영. refresh 토큰 등은 생략 (~12/14)
+3. **백엔드 배포**: Render/Railway + 관리형 PostgreSQL, 공개 Swagger로 동작 확인 (12/15~12/17)
+4. **README**: 소개·배포 주소, 아키텍처·ERD, 기술 선택 이유, AI 활용 방식 (12/18)
+5. **지원 제출** (12/19)
+6. **이후**: 프론트(Vite + React + TS, PWA), 인증 보강(refresh 토큰 등), 확장(푸시 알림, 오프라인 캐싱, AI 에이전트 연동)
+
+일정이 밀리면 범위를 줄인다. 우선순위: **배포 > README > 기능 추가**.
 
 ## 9. 아직 정하지 않은 것
 
 - [x] ~~Express vs NestJS~~ → **NestJS로 확정** (Express로 만든 뒤 옮기는 방식은 같은 작업을 두 번 하는 셈이라 제외)
 - [x] ~~ORM~~ → **TypeORM으로 확정** (사용 경험이 있어 익숙함, Entity·Repository 방식이 Spring JPA와 같아 Spring 전환에 유리)
-- [ ] DB 호스팅: 관리형(Supabase·Neon) vs AWS
+- [ ] 배포 플랫폼: Render vs Railway (관리형 PostgreSQL 포함, 12/15 결정)
 - [ ] 사용하는 핸드폰 기종 (iPhone / Android — 푸시 알림 구현 방식이 달라짐)
 - [x] ~~프로젝트(저장소) 이름~~ → **`todo-app`**
 
 ## 10. 포트폴리오 관점 체크리스트
 
 - [ ] README에 아키텍처 그림, 기술 선택 이유, API 문서 정리
+- [ ] README에 AI 활용 방식 정리 (핵심 코드는 직접 작성, Claude는 리뷰·힌트)
+- [ ] 배포 주소 + 공개 Swagger 링크
 - [ ] 트러블슈팅 기록 (인증, 배포, 동기화 등에서 겪은 문제)
 - [ ] 테스트 코드 (API 단위 테스트)
 - [ ] FK 인덱스 성능 비교 기록 (더미 데이터 + `EXPLAIN ANALYZE`, 추가 전후 실행 계획·시간)

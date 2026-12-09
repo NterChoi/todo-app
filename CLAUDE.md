@@ -3,6 +3,12 @@
 개인용 TODO 앱(Mac·폰 PWA + NestJS API). 기획은 `docs/todo-app-기획서.md` 참고.
 결정 사항이 바뀌면 기획서도 함께 갱신한다.
 
+## 📅 일정 (작업 시작 전 확인)
+
+지원 마감(2026-12-20)에 맞춘 일정은 `docs/schedule.md`에 있다.
+- 세션을 시작하면 이 파일을 읽고 오늘 할 일과 밀린 항목을 먼저 짚는다
+- 항목을 끝내면 체크하고, 일정이 바뀌면 이 파일을 갱신한다 (규칙은 파일 안 "운영 규칙" 참고)
+
 ## 🎓 학습 모드 (가장 중요)
 
 이 프로젝트는 **백엔드 취업 포트폴리오 + 학습**이 목적이다. 사용자가 모든 코드를 설명할 수 있어야 한다.
@@ -56,7 +62,8 @@ todo/
 
 - 저장소: GitHub `NterChoi/todo-app` (Public). `main`은 브랜치 보호 → 직접 push 불가, PR로만 merge
 - 작업마다 `main`에서 브랜치 생성: `feat/projects-crud`, `fix/...`, `docs/...`, `chore/...`, `test/...`, `refactor/...`
-- 커밋 메시지: Conventional Commits, 설명은 한국어 가능 (`feat: projects CRUD API 추가`). 한 커밋 = 한 가지 목적
+- 커밋 메시지: Conventional Commits, **영어**·명령형 현재 시제 (`feat: add projects CRUD API`). 한 커밋 = 한 가지 목적 (한국·일본 양쪽 지원용)
+- PR 제목도 커밋 형식과 같은 영어로 작성
 - PR 하나 = 기능 하나. merge 후 브랜치 삭제
 - `.env`는 커밋하지 않는다 (`.env.example`만 커밋)
 
@@ -81,3 +88,5 @@ todo/
 - [ ] 1단계: todos 모듈 CRUD + 필터 (사용자 작성)
 - [ ] 1단계: 서비스 단위 테스트
 - [ ] 2단계 프론트 / 3단계 인증 / 4단계 배포
+
+> 날짜별 일정과 세부 체크리스트는 `docs/schedule.md`. 지원 일정 때문에 순서가 인증·배포 먼저, 프론트는 보류로 바뀌었다.
