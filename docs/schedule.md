@@ -18,7 +18,7 @@
 
 ### 12/9(수) ~ 12/14(월) · 백엔드 기능 마무리
 프론트는 보류한다.
-- [ ] projects CRUD: Service·Controller 완성 (`feat/projects-crud`)
+- [x] projects CRUD: Service·Controller 완성 (`feat/projects-crud`)
 - [ ] projects 서비스 단위 테스트
 - [ ] todos 모듈 CRUD + 필터
 - [ ] todos 서비스 단위 테스트
