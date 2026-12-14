@@ -5,3 +5,6 @@ coverage/
 .DS_Store
 *.log
 *.tsbuildinfo
+
+# Personal notes for Claude Code (not committed)
+CLAUDE.local.md
