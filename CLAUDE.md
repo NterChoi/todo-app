@@ -69,7 +69,7 @@ todo/
 - **Controller는 얇게**: 요청 받기·DTO 검증·응답만. 비즈니스 로직은 Service에
 - **모든 입력은 DTO로 검증**. 수정 DTO는 `PartialType(CreateXxxDto)` (`@nestjs/swagger`의 것을 사용)
 - **사용자 데이터 격리 필수**: projects/todos 조회·수정·삭제 쿼리에는 항상 `userId` 조건. 다른 사용자의 데이터는 404(존재를 숨김)
-- **현재 사용자**: 컨트롤러에서 `@CurrentUser() user: AuthUser`로 받는다. 지금은 `DevUserGuard`가 개발용 사용자를 넣어 주고, 3단계에서 JWT Guard로 교체한다
+- **현재 사용자**: 컨트롤러에서 `@CurrentUser() user: AuthUser`로 받는다. 지금은 `DevUserGuard`가 개발용 사용자를 넣어 주고, 2단계(인증)에서 JWT Guard로 교체한다
 - **DB 스키마는 마이그레이션으로만 변경**. `synchronize: true` 금지
 - **네이밍**: 코드는 camelCase, DB는 snake_case (`SnakeNamingStrategy`가 자동 변환). 테이블명은 복수형 (`users`, `projects`, `todos`)
 - **Entity 공통 컬럼**: `BaseEntity` 상속 (uuid `id`, `createdAt` timestamptz). 시간 컬럼은 `timestamptz`, 날짜만 필요하면 `date`
@@ -82,4 +82,7 @@ todo/
 - [x] 1단계: projects 모듈 CRUD (사용자 작성)
 - [ ] 1단계: todos 모듈 CRUD + 필터 (사용자 작성)
 - [ ] 1단계: 서비스 단위 테스트
-- [ ] 2단계 프론트 / 3단계 인증 / 4단계 배포
+- [ ] 2단계 인증: 회원가입·로그인 + JWT Guard, Swagger Bearer
+- [ ] 3단계 배포: Render/Railway + 관리형 PostgreSQL
+- [ ] 4단계 README
+- [ ] 5단계 프론트 (PWA)
