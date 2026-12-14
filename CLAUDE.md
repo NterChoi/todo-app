@@ -60,6 +60,7 @@ todo/
 - PR 제목도 커밋 형식과 같은 영어로 작성
 - PR 하나 = 기능 하나. merge 후 브랜치 삭제
 - `.env`는 커밋하지 않는다 (`.env.example`만 커밋)
+- 저장소는 Public이다. **지원 회사·채용 일정 등 개인 정보는 커밋하지 않는다** → 필요하면 `CLAUDE.local.md`(gitignore됨)에 적는다
 
 ## 코드 규칙
 
